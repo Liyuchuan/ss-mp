@@ -1,4 +1,4 @@
-import {  BASE_URI } from "./env";
+import { BASE_URI } from "./env";
 import { OK, TOKEN_INVALID, X_TOKEN } from "./constant";
 import { LoginSchema, Response } from "./schema";
 
@@ -15,7 +15,7 @@ export function post(path: string, body: any): Promise<Response<any>> {
             success: async (res: WechatMiniprogram.RequestSuccessCallbackResult) => {
                 console.log(res.data)
                 // @ts-ignore
-                const data: Response<any> = res.data    
+                const data: Response<any> = res.data
                 if (data.code == TOKEN_INVALID) {
                     await login()
                     resolve(await post(path, body))
@@ -27,7 +27,7 @@ export function post(path: string, body: any): Promise<Response<any>> {
     })
 }
 
-export function del(path:  string, body: any = null): Promise<Response<any>> {
+export function del(path: string, body: any = null): Promise<Response<any>> {
     return new Promise((resolve) => {
         wx.request({
             url: BASE_URI + path,
@@ -52,7 +52,7 @@ export function del(path:  string, body: any = null): Promise<Response<any>> {
     })
 }
 
-export function get(path:  string, body: any = null): Promise<Response<any>> {
+export function get(path: string, body: any = null): Promise<Response<any>> {
     return new Promise((resolve) => {
         wx.request({
             url: BASE_URI + path,
@@ -81,15 +81,15 @@ export function login(): Promise<boolean> {
     return new Promise((resolve, reject) => {
         wx.login({
             success: async res => {
-                const response: Response<LoginSchema> = await post("/login", {code: res.code})
+                const response: Response<LoginSchema> = await post("/login", { code: res.code })
                 if (response.code == OK) {
                     wx.setStorageSync(X_TOKEN, response.data.token)
-                    resolve(true) 
+                    resolve(true)
                 } else {
                     wx.showModal({ title: response.message })
                     reject(response)
                 }
             },
-          })
+        })
     })
 }
